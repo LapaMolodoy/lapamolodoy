@@ -1,9 +1,6 @@
 {
   "settings": {
-    "pageTitle": "АРХИВ // ДОСЬЕ",
-    "sidebarTitle": "ОБЪЕКТЫ",
-    "sidebarSubtitle": "БАЗА ДАННЫХ",
-    "stampText": "СЕКРЕТНО",
+    "pageTitle": "ДОСЬЕ",
     "tabMainLabel": "ОСНОВНОЕ",
     "tabLinksLabel": "СВЯЗИ",
     "footerText": "ДОСТУП ОГРАНИЧЕН"
@@ -16,8 +13,7 @@
     "mutedColor": "#737373",
     "enableScanlines": true,
     "enableVignette": true,
-    "enableGlitch": true,
-    "showStamp": true
+    "enableGlitch": true
   },
   "people": [
     {

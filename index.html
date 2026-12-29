@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>АРХИВ // ДОСЬЕ</title>
+  <title>ДОСЬЕ</title>
   <style>
     :root {
       --bg: #060606;
@@ -26,7 +26,6 @@
       position: relative;
     }
 
-    /* Эффект сканлайнов */
     body.scanlines::before {
       content: "";
       position: fixed;
@@ -41,7 +40,6 @@
       z-index: 50;
     }
 
-    /* Виньетка */
     body.vignette::after {
       content: "";
       position: fixed;
@@ -51,7 +49,6 @@
       z-index: 49;
     }
 
-    /* Боковая панель */
     .sidebar {
       width: 280px;
       background: var(--panel);
@@ -60,24 +57,6 @@
       flex-direction: column;
       flex-shrink: 0;
       z-index: 10;
-    }
-
-    .sidebar-header {
-      padding: 24px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sidebar-header h2 {
-      font-size: 18px;
-      letter-spacing: 3px;
-      color: var(--accent);
-    }
-
-    .sidebar-header p {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 6px;
-      letter-spacing: 2px;
     }
 
     .people-list {
@@ -97,30 +76,16 @@
       cursor: pointer;
       font-family: inherit;
       transition: all 0.2s;
-      position: relative;
     }
 
-    .person-btn:hover {
-      background: rgba(185, 28, 28, 0.08);
-    }
-
+    .person-btn:hover { background: rgba(185, 28, 28, 0.08); }
     .person-btn.active {
       background: rgba(185, 28, 28, 0.16);
       border-left: 3px solid var(--accent);
     }
 
-    .person-btn .p-name {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .person-btn .p-note {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .person-btn .p-name { display: block; font-size: 14px; font-weight: bold; }
+    .person-btn .p-note { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
     .sidebar-footer {
       padding: 14px 20px;
@@ -132,15 +97,9 @@
       align-items: center;
     }
 
-    .sidebar-footer a {
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 1px;
-    }
-
+    .sidebar-footer a { color: var(--accent); text-decoration: none; letter-spacing: 1px; }
     .sidebar-footer a:hover { text-decoration: underline; }
 
-    /* Основной контент */
     .main {
       flex: 1;
       padding: 40px;
@@ -161,27 +120,11 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
     }
 
-    .stamp {
-      position: absolute;
-      top: 28px;
-      right: 28px;
-      border: 2px solid var(--accent);
-      color: var(--accent);
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      transform: rotate(8deg);
-      opacity: 0.85;
-      pointer-events: none;
-    }
-
     .dossier-name {
       font-size: 30px;
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-bottom: 8px;
-      padding-right: 140px;
     }
 
     body.glitch-enabled .dossier-name:hover {
@@ -194,11 +137,7 @@
       100% { text-shadow: 1px 0 var(--accent), -1px 0 #222; }
     }
 
-    .dossier-subtitle {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 28px;
-    }
+    .dossier-subtitle { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
 
     .tabs {
       display: flex;
@@ -221,26 +160,11 @@
     }
 
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
 
-    .fields-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .fields-table tr {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .fields-table td {
-      padding: 14px 10px;
-      font-size: 14px;
-      vertical-align: top;
-    }
-
+    .fields-table { width: 100%; border-collapse: collapse; }
+    .fields-table tr { border-bottom: 1px solid var(--border); }
+    .fields-table td { padding: 14px 10px; font-size: 14px; vertical-align: top; }
     .fields-table td.label {
       width: 32%;
       color: var(--muted);
@@ -270,40 +194,21 @@
       margin-bottom: 6px;
     }
 
-    .link-card .l-title {
-      font-size: 16px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .link-card .l-note {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .empty-msg {
-      color: var(--muted);
-      font-size: 14px;
-      padding: 20px 0;
-    }
+    .link-card .l-title { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+    .link-card .l-note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .empty-msg { color: var(--muted); font-size: 14px; padding: 20px 0; }
 
     @media (max-width: 768px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
       .main { padding: 20px; }
       .dossier-card { padding: 24px; }
-      .stamp { position: static; display: inline-block; transform: none; margin-bottom: 16px; }
-      .dossier-name { padding-right: 0; font-size: 24px; }
+      .dossier-name { font-size: 24px; }
     }
   </style>
 </head>
 <body>
   <aside class="sidebar">
-    <div class="sidebar-header">
-      <h2 id="sidebarTitle">ОБЪЕКТЫ</h2>
-      <p id="sidebarSubtitle">БАЗА ДАННЫХ</p>
-    </div>
     <ul class="people-list" id="peopleList"></ul>
     <div class="sidebar-footer">
       <span id="footerText">ДОСТУП ОГРАНИЧЕН</span>
@@ -313,7 +218,6 @@
 
   <main class="main">
     <div class="dossier-card" id="dossierCard">
-      <div class="stamp" id="stampText">СЕКРЕТНО</div>
       <h1 class="dossier-name" id="personName">Загрузка...</h1>
       <p class="dossier-subtitle" id="personNote"></p>
 
@@ -332,7 +236,6 @@
     let currentTab = 'main';
 
     async function loadData() {
-      // Сначала проверяем, есть ли предпросмотр из admin.html
       const preview = localStorage.getItem('dossier_preview_data');
       if (preview) {
         try {
@@ -356,16 +259,10 @@
       const s = siteData.settings || {};
       const t = siteData.theme || {};
 
-      document.title = s.pageTitle || 'АРХИВ';
-      document.getElementById('sidebarTitle').textContent = s.sidebarTitle || '';
-      document.getElementById('sidebarSubtitle').textContent = s.sidebarSubtitle || '';
+      document.title = s.pageTitle || 'ДОСЬЕ';
       document.getElementById('footerText').textContent = s.footerText || '';
       document.getElementById('tabMainBtn').textContent = s.tabMainLabel || 'ОСНОВНОЕ';
       document.getElementById('tabLinksBtn').textContent = s.tabLinksLabel || 'СВЯЗИ';
-
-      const stampEl = document.getElementById('stampText');
-      stampEl.textContent = s.stampText || '';
-      stampEl.style.display = t.showStamp === false ? 'none' : 'block';
 
       const root = document.documentElement.style;
       if (t.bgColor) root.setProperty('--bg', t.bgColor);
