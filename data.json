@@ -1,6 +1,9 @@
 {
   "settings": {
-    "pageTitle": "ДОСЬЕ",
+    "pageTitle": "АРХИВ // ДОСЬЕ",
+    "sidebarTitle": "ОБЪЕКТЫ",
+    "sidebarSubtitle": "БАЗА ДАННЫХ",
+    "stampText": "СЕКРЕТНО",
     "tabMainLabel": "ОСНОВНОЕ",
     "tabLinksLabel": "СВЯЗИ",
     "footerText": "ДОСТУП ОГРАНИЧЕН"
@@ -13,43 +16,8 @@
     "mutedColor": "#737373",
     "enableScanlines": true,
     "enableVignette": true,
-    "enableGlitch": true
+    "enableGlitch": true,
+    "showStamp": true
   },
-  "people": [
-    {
-      "id": "person-1",
-      "name": "Алексей Морозов",
-      "shortNote": "Субъект №1",
-      "fields": [
-        { "label": "ФИО", "value": "Морозов Алексей Сергеевич" },
-        { "label": "Дата рождения", "value": "14.03.1996" },
-        { "label": "Город", "value": "Москва" },
-        { "label": "Телефон", "value": "+7 (900) 111-22-33" },
-        { "label": "Почта", "value": "a.morozov@example.com" },
-        { "label": "Мама", "value": "Морозова Елена Викторовна (+7 900 111-00-01)" },
-        { "label": "Папа", "value": "Морозов Сергей Иванович (+7 900 111-00-02)" }
-      ],
-      "links": [
-        { "title": "Дмитрий Волков", "role": "Близкий круг", "note": "Частые контакты в вечернее время." },
-        { "title": "Анна Соколова", "role": "Знакомая", "note": "Совместные поездки за город." }
-      ]
-    },
-    {
-      "id": "person-2",
-      "name": "Дмитрий Волков",
-      "shortNote": "Субъект №2",
-      "fields": [
-        { "label": "ФИО", "value": "Волков Дмитрий Андреевич" },
-        { "label": "Дата рождения", "value": "02.11.1994" },
-        { "label": "Город", "value": "Санкт-Петербург" },
-        { "label": "Телефон", "value": "+7 (900) 444-55-66" },
-        { "label": "Почта", "value": "d.volkov@example.com" },
-        { "label": "Мама", "value": "Волкова Ирина Петровна" },
-        { "label": "Папа", "value": "Волков Андрей Николаевич" }
-      ],
-      "links": [
-        { "title": "Алексей Морозов", "role": "Контакт", "note": "Регулярная связь по закрытому каналу." }
-      ]
-    }
-  ]
+  "people": []
 }
