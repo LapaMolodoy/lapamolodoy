@@ -1,12 +1,12 @@
 {
   "settings": {
-    "pageTitle": "АРХИВ // ДОСЬЕ",
-    "sidebarTitle": "ОБЪЕКТЫ",
-    "sidebarSubtitle": "БАЗА ДАННЫХ",
-    "stampText": "СЕКРЕТНО",
+    "pageTitle": "ДОСЬЕ",
+    "sidebarTitle": "Дела",
+    "sidebarSubtitle": "",
+    "stampText": "",
     "tabMainLabel": "ОСНОВНОЕ",
     "tabLinksLabel": "СВЯЗИ",
-    "footerText": "ДОСТУП ОГРАНИЧЕН"
+    "footerText": ""
   },
   "theme": {
     "bgColor": "#060606",
