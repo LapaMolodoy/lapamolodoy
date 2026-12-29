@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АРХИВ // ДОСЬЕ</title>
+  <style>
+    :root {
+      --bg: #060606;
+      --panel: #0c0c0c;
+      --accent: #b91c1c;
+      --text: #e5e5e5;
+      --muted: #737373;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Эффект сканлайнов */
+    body.scanlines::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.25) 3px
+      );
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Виньетка */
+    body.vignette::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+      pointer-events: none;
+      z-index: 49;
+    }
+
+    /* Боковая панель */
+    .sidebar {
+      width: 280px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header h2 {
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--accent);
+    }
+
+    .sidebar-header p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 2px;
+    }
+
+    .people-list {
+      list-style: none;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .person-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px 20px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .person-btn:hover {
+      background: rgba(185, 28, 28, 0.08);
+    }
+
+    .person-btn.active {
+      background: rgba(185, 28, 28, 0.16);
+      border-left: 3px solid var(--accent);
+    }
+
+    .person-btn .p-name {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .person-btn .p-note {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-footer a:hover { text-decoration: underline; }
+
+    /* Основной контент */
+    .main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      z-index: 10;
+    }
+
+    .dossier-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      padding: 36px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      transform: rotate(8deg);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .dossier-name {
+      font-size: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding-right: 140px;
+    }
+
+    body.glitch-enabled .dossier-name:hover {
+      animation: glitch 0.3s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 0 var(--accent), -2px 0 #333; }
+      50% { text-shadow: -2px 0 var(--accent), 2px 0 #555; }
+      100% { text-shadow: 1px 0 var(--accent), -1px 0 #222; }
+    }
+
+    .dossier-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .fields-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .fields-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fields-table td {
+      padding: 14px 10px;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    .fields-table td.label {
+      width: 32%;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .link-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      padding: 16px;
+    }
+
+    .link-card .l-role {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .link-card .l-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .link-card .l-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 20px; }
+      .dossier-card { padding: 24px; }
+      .stamp { position: static; display: inline-block; transform: none; margin-bottom: 16px; }
+      .dossier-name { padding-right: 0; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2 id="sidebarTitle">ОБЪЕКТЫ</h2>
+      <p id="sidebarSubtitle">БАЗА ДАННЫХ</p>
+    </div>
+    <ul class="people-list" id="peopleList"></ul>
+    <div class="sidebar-footer">
+      <span id="footerText">ДОСТУП ОГРАНИЧЕН</span>
+      <a href="admin.html">ADMIN</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="dossier-card" id="dossierCard">
+      <div class="stamp" id="stampText">СЕКРЕТНО</div>
+      <h1 class="dossier-name" id="personName">Загрузка...</h1>
+      <p class="dossier-subtitle" id="personNote"></p>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabMainBtn" onclick="switchTab('main')">ОСНОВНОЕ</button>
+        <button class="tab-btn" id="tabLinksBtn" onclick="switchTab('links')">СВЯЗИ</button>
+      </div>
+
+      <div id="tabContent"></div>
+    </div>
+  </main>
+
+  <script>
+    let siteData = null;
+    let currentPersonIndex = 0;
+    let currentTab = 'main';
+
+    async function loadData() {
+      // Сначала проверяем, есть ли предпросмотр из admin.html
+      const preview = localStorage.getItem('dossier_preview_data');
+      if (preview) {
+        try {
+          siteData = JSON.parse(preview);
+          initApp();
+          return;
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch('data.json?t=' + Date.now());
+        siteData = await res.json();
+        initApp();
+      } catch (err) {
+        document.getElementById('personName').textContent = 'Ошибка загрузки data.json';
+        document.getElementById('personNote').textContent = 'Откройте сайт через GitHub Pages или локальный сервер.';
+      }
+    }
+
+    function applyThemeAndSettings() {
+      const s = siteData.settings || {};
+      const t = siteData.theme || {};
+
+      document.title = s.pageTitle || 'АРХИВ';
+      document.getElementById('sidebarTitle').textContent = s.sidebarTitle || '';
+      document.getElementById('sidebarSubtitle').textContent = s.sidebarSubtitle || '';
+      document.getElementById('footerText').textContent = s.footerText || '';
+      document.getElementById('tabMainBtn').textContent = s.tabMainLabel || 'ОСНОВНОЕ';
+      document.getElementById('tabLinksBtn').textContent = s.tabLinksLabel || 'СВЯЗИ';
+
+      const stampEl = document.getElementById('stampText');
+      stampEl.textContent = s.stampText || '';
+      stampEl.style.display = t.showStamp === false ? 'none' : 'block';
+
+      const root = document.documentElement.style;
+      if (t.bgColor) root.setProperty('--bg', t.bgColor);
+      if (t.panelColor) root.setProperty('--panel', t.panelColor);
+      if (t.accentColor) root.setProperty('--accent', t.accentColor);
+      if (t.textColor) root.setProperty('--text', t.textColor);
+      if (t.mutedColor) root.setProperty('--muted', t.mutedColor);
+
+      document.body.classList.toggle('scanlines', !!t.enableScanlines);
+      document.body.classList.toggle('vignette', !!t.enableVignette);
+      document.body.classList.toggle('glitch-enabled', !!t.enableGlitch);
+    }
+
+    function renderSidebar() {
+      const list = document.getElementById('peopleList');
+      list.innerHTML = '';
+      (siteData.people || []).forEach((person, idx) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.className = 'person-btn' + (idx === currentPersonIndex ? ' active' : '');
+        btn.onclick = () => {
+          currentPersonIndex = idx;
+          renderSidebar();
+          renderPerson();
+        };
+        btn.innerHTML = `
+          <span class="p-name">${escapeHtml(person.name || 'Без имени')}</span>
+          <span class="p-note">${escapeHtml(person.shortNote || '')}</span>
+        `;
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabMainBtn').classList.toggle('active', tab === 'main');
+      document.getElementById('tabLinksBtn').classList.toggle('active', tab === 'links');
+      renderPerson();
+    }
+
+    function renderPerson() {
+      const people = siteData.people || [];
+      if (!people.length) {
+        document.getElementById('personName').textContent = 'Нет записей';
+        document.getElementById('personNote').textContent = 'Добавьте людей через admin.html';
+        document.getElementById('tabContent').innerHTML = '';
+        return;
+      }
+      if (currentPersonIndex >= people.length) currentPersonIndex = 0;
+
+      const person = people[currentPersonIndex];
+      document.getElementById('personName').textContent = person.name || 'Без имени';
+      document.getElementById('personNote').textContent = person.shortNote || '';
+
+      const container = document.getElementById('tabContent');
+
+      if (currentTab === 'main') {
+        const fields = person.fields || [];
+        if (!fields.length) {
+          container.innerHTML = '<div class="empty-msg">Нет данных.</div>';
+          return;
+        }
+        const rows = fields.map(f => `
+          <tr>
+            <td class="label">${escapeHtml(f.label)}</td>
+            <td>${escapeHtml(f.value)}</td>
+          </tr>
+        `).join('');
+        container.innerHTML = `<table class="fields-table">${rows}</table>`;
+      } else {
+        const links = person.links || [];
+        if (!links.length) {
+          container.innerHTML = '<div class="empty-msg">Связи не указаны.</div>';
+          return;
+        }
+        const cards = links.map(l => `
+          <div class="link-card">
+            <div class="l-role">${escapeHtml(l.role)}</div>
+            <div class="l-title">${escapeHtml(l.title)}</div>
+            <div class="l-note">${escapeHtml(l.note)}</div>
+          </div>
+        `).join('');
+        container.innerHTML = `<div class="links-grid">${cards}</div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initApp() {
+      applyThemeAndSettings();
+      renderSidebar();
+      renderPerson();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

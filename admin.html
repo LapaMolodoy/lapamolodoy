@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADMIN // РЕДАКТОР САЙТА</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #111111;
+      --accent: #b91c1c;
+      --accent-hover: #dc2626;
+      --text: #e5e5e5;
+      --muted: #8a8a8a;
+      --border: #262626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    header h1 {
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      font-family: monospace;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      background: #1f1f1f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    button:hover, .btn-link:hover { background: #2c2c2c; }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+
+    button.danger {
+      color: #f87171;
+      border-color: #7f1d1d;
+    }
+    button.danger:hover { background: #450a0a; }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: monospace;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input[type="text"], textarea {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 36px;
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .person-box {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .person-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sub-section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-section h3 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row-item {
+      display: grid;
+      grid-template-columns: 1fr 2fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .link-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr 2fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #4ade80;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .row-item, .link-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ADMIN // РЕДАКТОР DATA.JSON</h1>
+      <span id="statusMsg" class="status"></span>
+    </div>
+    <div class="actions">
+      <button onclick="document.getElementById('importFile').click()">Импорт data.json</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJson(event)" />
+      <button onclick="savePreview()">Предпросмотр</button>
+      <button onclick="copyJson()">Копировать JSON</button>
+      <button class="primary" onclick="downloadJson()">Скачать data.json</button>
+      <a href="index.html" class="btn-link">Открыть сайт</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Настройки текстов -->
+    <section class="card">
+      <h2>1. Глобальные тексты и заголовки</h2>
+      <div class="grid-2" id="settingsForm"></div>
+    </section>
+
+    <!-- Внешний вид -->
+    <section class="card">
+      <h2>2. Цвета и эффекты</h2>
+      <div class="grid-2" id="colorsForm"></div>
+      <div class="checkbox-row" id="effectsForm"></div>
+    </section>
+
+    <!-- Люди -->
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <h2 style="margin:0; padding:0; border:none;">3. Люди (разделы)</h2>
+        <button class="primary" onclick="addPerson()">+ Добавить человека</button>
+      </div>
+      <div id="peopleContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    let data = {
+      settings: {
+        pageTitle: "АРХИВ // ДОСЬЕ",
+        sidebarTitle: "ОБЪЕКТЫ",
+        sidebarSubtitle: "БАЗА ДАННЫХ",
+        stampText: "СЕКРЕТНО",
+        tabMainLabel: "ОСНОВНОЕ",
+        tabLinksLabel: "СВЯЗИ",
+        footerText: "ДОСТУП ОГРАНИЧЕН"
+      },
+      theme: {
+        bgColor: "#060606",
+        panelColor: "#0c0c0c",
+        accentColor: "#b91c1c",
+        textColor: "#e5e5e5",
+        mutedColor: "#737373",
+        enableScanlines: true,
+        enableVignette: true,
+        enableGlitch: true,
+        showStamp: true
+      },
+      people: []
+    };
+
+    const settingLabels = {
+      pageTitle: "Заголовок вкладки браузера",
+      sidebarTitle: "Заголовок боковой панели",
+      sidebarSubtitle: "Подзаголовок боковой панели",
+      stampText: "Текст штампа",
+      tabMainLabel: "Название вкладки 1 (Основное)",
+      tabLinksLabel: "Название вкладки 2 (Связи)",
+      footerText: "Текст внизу панели"
+    };
+
+    const colorLabels = {
+      bgColor: "Фон страницы",
+      panelColor: "Фон карточек и меню",
+      accentColor: "Акцентный цвет",
+      textColor: "Основной текст",
+      mutedColor: "Второстепенный текст"
+    };
+
+    const effectLabels = {
+      enableScanlines: "Сканлайны (полосы)",
+      enableVignette: "Тёмная виньетка",
+      enableGlitch: "Глитч-эффект при наведении на имя",
+      showStamp: "Показывать штамп"
+    };
+
+    async function init() {
+      const preview = localStorage.getItem('dossier_preview_data');
+      if (preview) {
+        try {
+          data = JSON.parse(preview);
+          renderAll();
+          setStatus("Загружен предпросмотр из браузера");
+          return;
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch('data.json?t=' + Date.now());
+        if (res.ok) {
+          data = await res.json();
+          setStatus("Загружен data.json");
+        }
+      } catch (e) {
+        setStatus("Используется шаблон по умолчанию");
+      }
+      renderAll();
+    }
+
+    function setStatus(text) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 3000);
+    }
+
+    function renderAll() {
+      renderSettings();
+      renderTheme();
+      renderPeople();
+    }
+
+    function renderSettings() {
+      const form = document.getElementById('settingsForm');
+      form.innerHTML = '';
+      Object.keys(settingLabels).forEach(key => {
+        const div = document.createElement('div');
+        div.className = 'field';
+        div.innerHTML = `<label>${settingLabels[key]}</label>`;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = data.settings[key] || '';
+        input.oninput = (e) => { data.settings[key] = e.target.value; };
+        div.appendChild(input);
+        form.appendChild(div);
+      });
+    }
+
+    function renderTheme() {
+      const colorsForm = document.getElementById('colorsForm');
+      colorsForm.innerHTML = '';
+      Object.keys(colorLabels).forEach(key => {
+        const div = document.createElement('div');
+        div.className = 'field';
+        div.innerHTML = `<label>${colorLabels[key]}</label>`;
+        const input = document.createElement('input');
+        input.type = 'color';
+        input.value = data.theme[key] || '#000000';
+        input.oninput = (e) => { data.theme[key] = e.target.value; };
+        div.appendChild(input);
+        colorsForm.appendChild(div);
+      });
+
+      const effectsForm = document.getElementById('effectsForm');
+      effectsForm.innerHTML = '';
+      Object.keys(effectLabels).forEach(key => {
+        const label = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!data.theme[key];
+        cb.onchange = (e) => { data.theme[key] = e.target.checked; };
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(effectLabels[key]));
+        effectsForm.appendChild(label);
+      });
+    }
+
+    function renderPeople() {
+      const container = document.getElementById('peopleContainer');
+      container.innerHTML = '';
+
+      data.people.forEach((p, idx) => {
+        const box = document.createElement('div');
+        box.className = 'person-box';
+
+        const header = document.createElement('div');
+        header.className = 'person-header';
+        header.innerHTML = `<strong>Человек #${idx + 1}: ${escapeHtml(p.name || 'Без имени')}</strong>`;
+
+        const btns = document.createElement('div');
+        btns.style.display = 'flex';
+        btns.style.gap = '6px';
+
+        const upBtn = document.createElement('button');
+        upBtn.textContent = '↑';
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = () => { movePerson(idx, -1); };
+
+        const downBtn = document.createElement('button');
+        downBtn.textContent = '↓';
+        downBtn.disabled = idx === data.people.length - 1;
+        downBtn.onclick = () => { movePerson(idx, 1); };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'danger';
+        delBtn.textContent = 'Удалить';
+        delBtn.onclick = () => {
+          if (confirm('Удалить этого человека?')) {
+            data.people.splice(idx, 1);
+            renderPeople();
+          }
+        };
+
+        btns.append(upBtn, downBtn, delBtn);
+        header.appendChild(btns);
+        box.appendChild(header);
+
+        // Имя и подпись
+        const topGrid = document.createElement('div');
+        topGrid.className = 'grid-2';
+
+        const nameField = document.createElement('div');
+        nameField.className = 'field';
+        nameField.innerHTML = '<label>Имя (в меню и заголовке)</label>';
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.value = p.name || '';
+        nameInput.oninput = (e) => {
+          p.name = e.target.value;
+          header.querySelector('strong').textContent = `Человек #${idx + 1}: ${p.name || 'Без имени'}`;
+        };
+        nameField.appendChild(nameInput);
+
+        const noteField = document.createElement('div');
+        noteField.className = 'field';
+        noteField.innerHTML = '<label>Короткая подпись</label>';
+        const noteInput = document.createElement('input');
+        noteInput.type = 'text';
+        noteInput.value = p.shortNote || '';
+        noteInput.oninput = (e) => { p.shortNote = e.target.value; };
+        noteField.appendChild(noteInput);
+
+        topGrid.append(nameField, noteField);
+        box.appendChild(topGrid);
+
+        // Поля "Основное"
+        const fieldsSec = document.createElement('div');
+        fieldsSec.className = 'sub-section';
+        fieldsSec.innerHTML = `<h3>Поля вкладки «Основное»</h3>`;
+        const addFieldBtn = document.createElement('button');
+        addFieldBtn.textContent = '+ Поле';
+        addFieldBtn.onclick = () => {
+          p.fields = p.fields || [];
+          p.fields.push({ label: 'Новое поле', value: '' });
+          renderPeople();
+        };
+        fieldsSec.querySelector('h3').appendChild(addFieldBtn);
+
+        (p.fields || []).forEach((f, fIdx) => {
+          const row = document.createElement('div');
+          row.className = 'row-item';
+
+          const lbl = document.createElement('input');
+          lbl.type = 'text';
+          lbl.placeholder = 'Название (напр. Телефон)';
+          lbl.value = f.label || '';
+          lbl.oninput = (e) => { f.label = e.target.value; };
+
+          const val = document.createElement('input');
+          val.type = 'text';
+          val.placeholder = 'Значение';
+          val.value = f.value || '';
+          val.oninput = (e) => { f.value = e.target.value; };
+
+          const rm = document.createElement('button');
+          rm.className = 'danger';
+          rm.textContent = '×';
+          rm.onclick = () => {
+            p.fields.splice(fIdx, 1);
+            renderPeople();
+          };
+
+          row.append(lbl, val, rm);
+          fieldsSec.appendChild(row);
+        });
+        box.appendChild(fieldsSec);
+
+        // Связи
+        const linksSec = document.createElement('div');
+        linksSec.className = 'sub-section';
+        linksSec.innerHTML = `<h3>Карточки вкладки «Связи»</h3>`;
+        const addLinkBtn = document.createElement('button');
+        addLinkBtn.textContent = '+ Связь';
+        addLinkBtn.onclick = () => {
+          p.links = p.links || [];
+          p.links.push({ title: 'Имя', role: 'Роль', note: '' });
+          renderPeople();
+        };
+        linksSec.querySelector('h3').appendChild(addLinkBtn);
+
+        (p.links || []).forEach((l, lIdx) => {
+          const row = document.createElement('div');
+          row.className = 'link-item';
+
+          const title = document.createElement('input');
+          title.type = 'text';
+          title.placeholder = 'Имя / Объект';
+          title.value = l.title || '';
+          title.oninput = (e) => { l.title = e.target.value; };
+
+          const role = document.createElement('input');
+          role.type = 'text';
+          role.placeholder = 'Кем приходится';
+          role.value = l.role || '';
+          role.oninput = (e) => { l.role = e.target.value; };
+
+          const note = document.createElement('input');
+          note.type = 'text';
+          note.placeholder = 'Описание';
+          note.value = l.note || '';
+          note.oninput = (e) => { l.note = e.target.value; };
+
+          const rm = document.createElement('button');
+          rm.className = 'danger';
+          rm.textContent = '×';
+          rm.onclick = () => {
+            p.links.splice(lIdx, 1);
+            renderPeople();
+          };
+
+          row.append(title, role, note, rm);
+          linksSec.appendChild(row);
+        });
+        box.appendChild(linksSec);
+
+        container.appendChild(box);
+      });
+    }
+
+    function addPerson() {
+      data.people.push({
+        id: 'person-' + Date.now(),
+        name: 'Новый человек',
+        shortNote: '',
+        fields: [
+          { label: 'Телефон', value: '' },
+          { label: 'Почта', value: '' },
+          { label: 'Мама', value: '' },
+          { label: 'Папа', value: '' }
+        ],
+        links: []
+      });
+      renderPeople();
+    }
+
+    function movePerson(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= data.people.length) return;
+      const tmp = data.people[idx];
+      data.people[idx] = data.people[target];
+      data.people[target] = tmp;
+      renderPeople();
+    }
+
+    function savePreview() {
+      localStorage.setItem('dossier_preview_data', JSON.stringify(data));
+      setStatus("Сохранено для предпросмотра! Нажмите «Открыть сайт»");
+    }
+
+    function copyJson() {
+      navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+      setStatus("JSON скопирован в буфер обмена");
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("Файл data.json скачан — замените его на GitHub");
+    }
+
+    function importJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          data = JSON.parse(e.target.result);
+          renderAll();
+          setStatus("data.json успешно импортирован");
+        } catch (err) {
+          alert("Ошибка чтения JSON файла");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
